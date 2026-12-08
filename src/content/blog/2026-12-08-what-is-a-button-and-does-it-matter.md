@@ -26,6 +26,8 @@ We built beautiful, intuitive UIs because we served people who couldn't help the
 
 Good product work has always meant: remove, cluster, abstract, until users get where they want to go faster. But there was a limit. Some buttons and workflows just couldn't be removed. (an old classic: "Export to CSV". The most-used feature in half of all B2B software, because the real work happened in Excel on Ron's ThinkPad anyway.)
 
+![Three seller portals each export a CSV to the same workbook on Ron’s ThinkPad, final_v7_ACTUAL.xlsx. A note reads “Where the work happens.”](../images/blog/rons-thinkpad.svg)
+
 ## Outcomes beat makeup
 
 The second we hand a task to an AI agent, the button's job disappears. The agent decides when to act. What's left for the interface is letting the user check the outcome with - again - as few buttons as possible.
@@ -47,6 +49,8 @@ So here's my thought experiment for you:
 Every time a user has to press a button, your product failed.
 
 Okay, to be fair: not every button is a failure. Some buttons execute work - generate, export, sync. Others express intent - this variant, this style, no, not like that. The first kind should disappear. The second kind is where your user's own taste lives. Keep it.
+
+![Generate, Resize, Rename and Export are crossed out. Of two images of the same oak chair, the sunlit kitchen scene is circled in blue. “This one. Feels like us.”](../images/blog/which-button-would-you-keep.svg)
 
 Zero-touch UI should be the new goal for most AI-native products. How many buttons can you remove? How much of the intelligence can live in LLMs that get proper tools to help themselves?
 

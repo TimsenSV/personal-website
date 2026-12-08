@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="432" viewBox="0 0 640 432" role="img" aria-labelledby="title description">
+  <title id="title">Which button would you keep?</title>
+  <desc id="description">Generate, Resize, Rename and Export are crossed out. Below, the same oak chair appears against a studio backdrop and at a sunlit kitchen table. The kitchen image is circled in blue. “This one. Feels like us.”</desc>
+  <defs>
+    <linearGradient id="studio" x1="0" x2=".7" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f8f6f0"/><stop offset="1" stop-color="#dcdad2"/>
+    </linearGradient>
+    <linearGradient id="oak" x1="0" x2="1" y1="0" y2=".6">
+      <stop stop-color="#dca267"/><stop offset=".58" stop-color="#bd7844"/><stop offset="1" stop-color="#a36235"/>
+    </linearGradient>
+    <clipPath id="print"><rect width="262" height="197" rx="2"/></clipPath>
+    <g id="chair" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Bent oak back, a scooped seat and four splayed legs in three-quarter view. -->
+      <path d="m73 74 9-2 2 80-4 2z" fill="#825434"/>
+      <path d="m17 83 11 1-13 78-5 1z" fill="#955e38"/>
+      <path d="m99 87 7-2 11 70-5 3z" fill="#955d34"/>
+      <path d="m42 107 9-3-7 72-5 3z" fill="#b17644" stroke="#80512f" stroke-width="1.2"/>
+      <path d="m18 125 24 11m4-1 63-17" fill="none" stroke="#8e5c37" stroke-width="4"/>
+      <path d="m19 23 5-1 7 66-6 2z" fill="#bd7d47" stroke="#88542d" stroke-width="1.1"/>
+      <path d="m69 13 5-2 9 65-6 1z" fill="#a96c3e" stroke="#82512c" stroke-width="1.1"/>
+      <path d="M10 19Q36 3 71 3q8 0 9 5l2 21q0 5-6 7-32 1-58 17-6 3-7-3L7 27q-1-5 3-8Z" fill="url(#oak)" stroke="#88542e" stroke-width="1.6"/>
+      <path d="M10 20Q39 4 72 5M14 30q12-8 29-12m8-1 18-3m-49 25q23-13 44-15m-4 6 13-2" fill="none" stroke="#f0be84" stroke-width="1.4" opacity=".8"/>
+      <path d="M16 50q29-17 63-17" fill="none" stroke="#8a512b" stroke-width="1.1"/>
+      <path d="M15 87q26-12 59-18 6-1 12 2l23 13q6 3 4 8-2 4-9 6l-53 16q-7 2-13-1L16 99q-5-3-4-7z" fill="#a16b40" stroke="#84532f" stroke-width="1.6"/>
+      <path d="M16 87q24-11 60-17 5 0 10 2l23 13q5 3-2 6l-56 17q-7 2-12-1L16 94q-6-4 0-7z" fill="#d79c60"/>
+      <path d="M24 89q13-5 24-7m0 20 39-12m-49-2q18-8 32-9" fill="none" stroke="#b57a46" stroke-width="1.3"/>
+      <path d="m42 117-1 33m66-50 4 30" fill="none" stroke="#e1ae77" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="638" height="430" rx="14" fill="#faf8f2" stroke="#e6dfd1"/>
+  <g font-family="DM Sans, system-ui, sans-serif">
+    <text x="28" y="47" fill="#201e19" font-size="31" font-weight="700" letter-spacing="-.8">Which button would you keep?</text>
+    <g fill="#f3f0e9" stroke="#c9c2b6" stroke-width="1.5">
+      <rect x="30" y="72" width="144" height="39" rx="7"/><rect x="184" y="72" width="128" height="39" rx="7"/>
+      <rect x="322" y="72" width="140" height="39" rx="7"/><rect x="472" y="72" width="136" height="39" rx="7"/>
+    </g>
+    <g fill="#69645d" font-size="21" font-weight="550" text-anchor="middle">
+      <text x="102" y="99">Generate</text><text x="248" y="99">Resize</text><text x="392" y="99">Rename</text><text x="540" y="99">Export</text>
+    </g>
+    <g fill="none" stroke="#aa5636" stroke-linecap="round" stroke-width="2.7">
+      <path d="M49 100q42-3 105-16m50 14 89-11m50 12q45-3 100-15m51 16 92-15"/>
+    </g>
+  </g>
+  <!-- Two small prints on the same piece of paper. -->
+  <g transform="translate(30 157) rotate(-2 132 95)">
+    <rect x="2" y="3" width="274" height="209" rx="3" fill="#e2ddd2"/>
+    <rect width="274" height="209" rx="3" fill="#fffdf7" stroke="#cfc8ba"/>
+    <g transform="translate(6 6)" clip-path="url(#print)">
+      <rect width="262" height="197" fill="url(#studio)"/>
+      <path d="M0 128q67-7 139 1t123 1v67H0z" fill="#e1e0d8" opacity=".45"/>
+      <ellipse cx="136" cy="169" rx="70" ry="7" fill="#c6c4b8" opacity=".65"/>
+      <ellipse cx="142" cy="169" rx="44" ry="3" fill="#b4b1a3" opacity=".5"/>
+      <use href="#chair" transform="translate(83 17) scale(.87)"/>
+    </g>
+  </g>
+  <g transform="translate(333 153) rotate(2 132 95)">
+    <rect x="2" y="4" width="274" height="209" rx="3" fill="#dfd7c8"/>
+    <rect width="274" height="209" rx="3" fill="#fffdf7" stroke="#cfc8ba"/>
+    <g transform="translate(6 6)" clip-path="url(#print)">
+      <rect width="262" height="197" fill="#e4c49b"/>
+      <!-- A casement window and the angled shape of light on plaster. -->
+      <path d="M0 0h90v77L0 101z" fill="#ae9474"/>
+      <path d="M0 0h81v72L0 94z" fill="#f4e3b8"/>
+      <path d="M0 0h74v66L0 85z" fill="#d5ddc8"/>
+      <path d="M0 44q22-4 27-21 7 9 13 0 7 6 9 1Q60 7 74 10v56L0 85z" fill="#99ad8c"/>
+      <path d="M0 58q15 4 23-10 9 3 14-7 12 5 20-8 10-2 17 2v31L0 85z" fill="#b3bf9b"/>
+      <path d="M20 0h6v80l-6 2zM0 37l74-16v6L0 44z" fill="#f8efd9"/>
+      <path d="M-5 96 87 72l9 4L0 104z" fill="#f6e5c2"/>
+      <path d="m94 22 85 48-87 51-87-21z" fill="#f6dea9"/>
+      <path d="m129 43 6 3-74 42-7-3z" fill="#ceac81" opacity=".66"/>
+      <path d="M0 122l262-20v95H0z" fill="#bd9068"/>
+      <path d="M0 118l262-19v5L0 125z" fill="#a88162"/>
+      <path d="M0 141l97-25 79-6L0 185z" fill="#ebc68a"/>
+      <g fill="none" stroke="#a57b58" stroke-width="1.3">
+        <path d="m-2 157 264-29M-3 188l265-33m-146 42 146-19M66 140l15 7m84 10 17 9m-80 17 14 9"/>
+      </g>
+      <!-- The table is just out of frame. A blue coffee cup catches the light. -->
+      <path d="m201 88 8 1-8 78-4 2zm52 7 9 1-1 88-5 2z" fill="#866343"/>
+      <path d="m171 92 44-14 63 8v9l-57 12-50-8z" fill="#976740"/>
+      <path d="m169 91 47-15 61 8-57 16z" fill="#ddb078" stroke="#ac7e52" stroke-width="1.3"/>
+      <ellipse cx="216" cy="87" rx="13" ry="2.6" fill="#b69160"/>
+      <path d="M220 73q12-2 9 6-1 5-9 5" fill="none" stroke="#496e77" stroke-width="2.7"/>
+      <path d="m205 72 17 .5-2 11q-5 6-12 1z" fill="#527881"/>
+      <ellipse cx="213.5" cy="72.5" rx="8.5" ry="2.6" fill="#e7d8b7"/><ellipse cx="213.5" cy="73" rx="6.2" ry="1.4" fill="#604e39"/>
+      <path d="M211 67q-5-4-1-9m7 8q3-5 0-8" fill="none" stroke="#fff1d2" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="m77 151 11 11 72 15-12 6-74-13-18-15zm18 26 97 14 21-4-98-18z" fill="#896c4e" opacity=".45"/>
+      <use href="#chair" transform="translate(65 19) scale(.92)"/>
+    </g>
+  </g>
+  <!-- A loose grease-pencil loop, open where the hand lifts away. -->
+  <g fill="none" stroke="#3159f5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M557 148c-59-22-155-22-196-6-29 12-38 49-40 99-2 53 5 97 27 112 30 20 116 25 183 19 48-4 78-13 86-42 9-33 10-95 2-132-6-30-13-43-46-50-15-4-34-6-53-6" stroke-width="3.6"/>
+    <path d="M333 399q-16-9 9-33m-8 3 10-5-2 12" stroke-width="2.4"/>
+  </g>
+  <text x="472" y="408" text-anchor="middle" transform="rotate(-2 472 400)" fill="#2847ba" font-family="Georgia, serif" font-style="italic" font-size="26">This one. Feels like us.</text>
+</svg>
