@@ -82,7 +82,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-width: 94px;
+    min-width: 96px;
     padding: 6px 9px;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -98,8 +98,20 @@
   .blog-share-button:is(:hover, :focus-visible) .share-tim-idle { display: none; }
   .blog-share-button:is(:hover, :focus-visible) .share-tim-guard { display: inline; }
   @media (prefers-reduced-motion: no-preference) {
+    .blog-share-button { --share-hop-duration: 240ms; }
     .blog-share-button:is(:hover, :focus-visible) .blog-share-tim {
-      animation: blog-share-hop 240ms steps(3, end) both;
+      animation: blog-share-hop var(--share-hop-duration) steps(3, end) both;
+    }
+    .blog-share-button:is(:hover, :focus-visible) .share-tim-guard-frames {
+      transform-box: view-box;
+      animation: blog-share-guard 1.8s step-end var(--share-hop-duration) infinite;
+    }
+    /* Each move advances by a whole SVG viewport, keeping the boots planted. */
+    @keyframes blog-share-guard {
+      0%, 90%, 100% { transform: translateX(0); }
+      16%, 76% { transform: translateX(-100%); }
+      32%, 64% { transform: translateX(-200%); }
+      47% { transform: translateX(-300%); }
     }
     @keyframes blog-share-hop {
       0% { transform: translate(0, 0); }

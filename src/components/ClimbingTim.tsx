@@ -5,7 +5,7 @@ import { PixelTimHead } from './PixelTimHead'
 
 import { limbPath, type JointPair, type Point } from './pixelLimb'
 
-type SpritePose = ClimbingPose | 'land' | 'guard'
+type SpritePose = ClimbingPose | 'land' | 'guard' | 'guardShift' | 'guardLow' | 'guardHigh'
 
 type Drawing = {
   body: Point
@@ -25,6 +25,9 @@ const poses: Record<SpritePose, Drawing> = {
   fall:  { body: [0,0], frontArm: [[36,21],[39,15]], backArm: [[4,18],[2,12]], frontLeg: [[32,37],[36,45]], backLeg: [[9,39],[3,35]] },
   land:  { body: [0,4], frontArm: [[34,29],[38,24]], backArm: [[6,30],[2,25]], frontLeg: [[33,40],[29,47]], backLeg: [[8,39],[10,47]] },
   guard: { body: [-1,2], frontArm: [[34,28],[39,22]], backArm: [[7,24],[4,20]], frontLeg: [[30,41],[34,47]], backLeg: [[11,41],[7,47]] },
+  guardShift: { body: [-2,3], frontArm: [[32,29],[37,25]], backArm: [[6,25],[3,19]], frontLeg: [[31,41],[34,47]], backLeg: [[9,40],[7,47]] },
+  guardLow: { body: [-4,6], frontArm: [[29,32],[33,25]], backArm: [[5,29],[6,24]], frontLeg: [[32,42],[34,47]], backLeg: [[8,42],[7,47]] },
+  guardHigh: { body: [-3,1], frontArm: [[30,24],[32,17]], backArm: [[2,23],[2,14]], frontLeg: [[29,40],[34,47]], backLeg: [[9,41],[7,47]] },
   hero:  { body: [0,0], frontArm: [[34,21],[32,12]], backArm: [[7,29],[15,31]], frontLeg: [[27,40],[30,47]], backLeg: [[15,40],[12,47]] },
 }
 
@@ -54,7 +57,7 @@ function Leg({ root, joints, front }: { root: Point; joints: JointPair; front?: 
 
 const colors = Object.fromEntries(Object.entries(siteConfig.profile.pixelAvatar).map(([key, value]) => [`--pixel-${key}`, value])) as CSSProperties
 
-export const ClimbingTim = memo(function ClimbingTim({ pose }: { pose: SpritePose }) {
+export const ClimbingTim = memo(function ClimbingTim({ pose, shield = false }: { pose: SpritePose; shield?: boolean }) {
   const { body: [x,y], frontArm, backArm, frontLeg, backLeg } = poses[pose]
   return <g className={`climb-tim pose-${pose}`} style={colors} shapeRendering="crispEdges">
     <Leg root={[17+x,34+y]} joints={backLeg}/>
@@ -71,5 +74,10 @@ export const ClimbingTim = memo(function ClimbingTim({ pose }: { pose: SpritePos
       <path d="M24 32h8v2h-8zM26 35h2v3h-2z" fill="#ffefcc"/>
     </g>
     <Arm root={[27+x,24+y]} joints={frontArm} front/>
+    {shield && <g transform={`translate(${backArm[1][0]} ${backArm[1][1]})`}>
+      <path d="M-5-4H8v9H6v3H4v2H0V8h-2V5h-3z" fill="#263859"/>
+      <path d="M-3-2h9v6H4v3H2v1H1V6h-2V3h-2z" fill="#6488ef"/>
+      <path d="M-2-1h2v5h-2zm3 1h4v2H1z" fill="#dbe8ff"/>
+    </g>}
   </g>
 })

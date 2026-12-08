@@ -4,6 +4,9 @@ import { blogHref, postQuery } from '../content/blog'
 import { siteConfig } from '../content/site'
 import { ClimbingTim } from './ClimbingTim'
 
+const guardPoses = ['guard', 'guardShift', 'guardLow', 'guardHigh'] as const
+const frameWidth = 50
+
 export function BlogShareButton({ slug }: { slug: string }) {
   const [feedback, setFeedback] = useState<'idle' | 'copied' | 'manual'>('idle')
   const url = new URL(blogHref + postQuery(slug), siteConfig.seo.url).href
@@ -30,13 +33,14 @@ export function BlogShareButton({ slug }: { slug: string }) {
         {copied ? <Check size={14} aria-hidden="true"/> : <Link2 size={14} aria-hidden="true"/>}
         <span aria-live="polite" aria-atomic="true">{copied ? 'Copied!' : 'Share link'}</span>
       </span>
-      <svg className="blog-share-tim" viewBox="-4 2 50 53" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+      <svg className="blog-share-tim" viewBox={`-4 2 ${frameWidth} 53`} aria-hidden="true" focusable="false" shapeRendering="crispEdges">
         <g className="share-tim-idle"><ClimbingTim pose="hero"/></g>
         <g className="share-tim-guard">
-          <ClimbingTim pose="guard"/>
-          <path d="M-1 16h13v9h-2v3H8v2H4v-2H2v-3h-3z" fill="#263859"/>
-          <path d="M1 18h9v6H8v3H6v1H5v-2H3v-3H1z" fill="#6488ef"/>
-          <path d="M2 19h2v5H2zm3 1h4v2H5z" fill="#dbe8ff"/>
+          <g className="share-tim-guard-frames">
+            {guardPoses.map((pose, index) => <g key={pose} transform={`translate(${index * frameWidth} 0)`}>
+              <ClimbingTim pose={pose} shield/>
+            </g>)}
+          </g>
         </g>
       </svg>
     </button>
