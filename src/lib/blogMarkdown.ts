@@ -4,6 +4,33 @@ export type ReadingPoint = { id: string; label: string; level: number }
 
 const markdown = new MarkdownIt({ html: false, typographer: true })
 
+// Recognize the note marker before Markdown parses emphasis and links inside the quote.
+markdown.core.ruler.before('inline', 'blog_notes', ({ tokens }) => {
+  const noteLevels = new Set<number>()
+  const marker = /^\[!NOTE\][ \t]*(?:\n|$)/
+
+  for (const [index, token] of tokens.entries()) {
+    if (token.type === 'blockquote_close' && noteLevels.delete(token.level)) {
+      token.tag = 'aside'
+      continue
+    }
+    if (token.type !== 'blockquote_open') continue
+    const paragraph = tokens[index + 1]
+    const firstLine = tokens[index + 2]
+    if (paragraph?.type !== 'paragraph_open' || firstLine?.type !== 'inline' || !marker.test(firstLine.content)) continue
+
+    noteLevels.add(token.level)
+    token.tag = 'aside'
+    token.attrSet('role', 'note')
+    token.attrSet('class', 'blog-callout')
+    firstLine.content = firstLine.content.replace(marker, '')
+    if (!firstLine.content) {
+      paragraph.hidden = true
+      tokens[index + 3].hidden = true
+    }
+  }
+})
+
 export function renderBlogMarkdown(source: string) {
   const env = {}
   const tokens = markdown.parse(source, env)

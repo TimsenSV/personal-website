@@ -6,11 +6,16 @@ Remember when I said this would be a low-stress, no-hype blog about product deve
 
 I lied.
 
-Let's talk about why we should go to war with buttons.
+**Let's talk about why we should go to war with buttons.**
 
 Here's the take: The frontier changed. Buttons are (probably) out. Taste is here to stay.
 
-Quick note on scope, before my designer friends start sharpening their knives: I'm not talking about Figma, Spotify (though Spotify could really lose a couple of buttons) or your favorite game. When doing the thing is the point, keep your buttons. I'm talking about products where users want an outcome and couldn't care less how it gets produced: keeping product data clean, building reports, producing content, shipping feeds. That's a huge chunk of software. And it's exactly where a new kind of product is showing up right now - one you have to think about differently.
+> [!NOTE]
+> **Quick note on scope**
+>
+> Before my designer friends start sharpening their knives: I'm not talking about Figma, Spotify (though Spotify could really lose a couple of buttons) or your favorite game. When doing the thing is the point, keep your buttons.
+>
+> I'm talking about products where users want an outcome and couldn't care less how it gets produced: keeping product data clean, building reports, producing content, shipping feeds. That's a huge chunk of software. And it's exactly where a new kind of product is showing up right now - one you have to think about differently.
 
 ## Confessions of a button person
 
@@ -32,7 +37,7 @@ Good product work has always meant: remove, cluster, abstract, until users get w
 
 The second we hand a task to an AI agent, the button's job disappears. The agent decides when to act. What's left for the interface is letting the user check the outcome with - again - as few buttons as possible.
 
-And that's what people pay for anyway. People buy outcomes, not UI. Superior outcomes will beat makeup in the long run.
+And that's what people pay for anyway. **People buy outcomes, not UI.** Superior outcomes will beat makeup in the long run.
 
 Take backlane, which we're building at shopvibes. If you're in eCom and sell on multiple marketplaces, your Monday looks like this: log into three seller portals, click through three different ad reports, export three order lists, hunt down rejected product data channel by channel. backlane doesn't add a fourth portal. It barely has a UI of its own. It's an MCP server that hands your marketplace accounts to the AI assistant you already use. That AI-Agent gets a lot more powerful. You ask "which products got rejected where, and why?" and get the answer. Or even better: You tell your AI Agent to keep a look out for anomalies and it will tell you itself. The buttons that are left are the ones that should be: connect your accounts once, decide whether the AI may write at all, and review changes before they go live.
 
@@ -48,7 +53,7 @@ Which brings me to the part that's easy to underestimate: if users only check re
 
 So here's my thought experiment for you:
 
-Every time a user has to press a button, your product failed.
+**Every time a user has to press a button, your product failed.**
 
 Okay, to be fair: not every button is a failure. Some buttons execute work - generate, export, sync. Others express intent - this variant, this style, no, not like that. The first kind should disappear. The second kind is where your user's own taste lives. Keep it.
 

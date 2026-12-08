@@ -33,6 +33,16 @@ Markdown. You can add `<!-- summary: Short teaser. -->` before the article for
 the archive and home card. Leave a blank line after the comment. `##` and `###`
 headings become reading links. The archive sorts by issue number, highest first.
 
+Use `**bold**` for a key phrase. For a callout, start a blockquote with
+`> [!NOTE]` on its own line. The title and body use regular Markdown.
+
+```md
+> [!NOTE]
+> **Quick note on scope**
+>
+> This article looks at products where people want an outcome.
+```
+
 ## Deployment
 
 Target domain: **timsen.me**. Hosting: GitHub Pages via GitHub Actions.

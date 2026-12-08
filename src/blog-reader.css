@@ -77,6 +77,15 @@
   .blog-prose ul, .blog-prose ol { padding-inline-start: 1.5em; }
   .blog-prose blockquote { margin: 1.35em 0; padding: .2em 0 .2em 1.1em; border-left: 2px solid var(--line); color: var(--muted); }
   .blog-prose blockquote p:last-child { margin-bottom: 0; }
+  .blog-callout {
+    margin-block: 1.65em;
+    padding: .95em clamp(16px, 3vw, 24px);
+    border-inline-start: 2px solid color-mix(in srgb, var(--blue) 65%, var(--surface));
+    background: color-mix(in srgb, var(--blue) 4%, var(--surface));
+    line-height: 1.65;
+  }
+  .blog-callout > :first-child { margin-block-start: 0; }
+  .blog-callout > :last-child { margin-block-end: 0; }
   .blog-prose code { font: .86em/1.6 var(--mono); }
   .blog-prose :not(pre) > code, .blog-prose pre { background: light-dark(#f4f5f7, #252a35); border-radius: 5px; padding: .13em .32em; }
   .blog-prose pre { overflow-x: auto; padding: 14px 16px; }
