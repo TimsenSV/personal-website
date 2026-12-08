@@ -56,7 +56,7 @@ export type PortfolioConfig = {
 
 export const blogAuthor = {
   name: 'Tim Hoffmann',
-  bio: 'I started out in UX. These days I build AI products for e-commerce at shopvibes and showcase.',
+  bio: 'My favourite part of building a product is watching someone use it for the first time. My least favourite part is usually the next ten seconds.',
   portrait: { src: 'images/photos/02-profile.webp', width: 640, height: 640, alt: 'Black-and-white side portrait of Tim wearing glasses' },
 }
 
