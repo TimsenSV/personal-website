@@ -34,7 +34,8 @@ the archive and home card. Use `<!-- subtitle: Article subtitle. -->` for the
 line beneath the article title. Leave a blank line after each comment. `##` and `###`
 headings become reading links. The archive sorts by issue number, highest first.
 
-Use `**bold**` for a key phrase. For a callout, start a blockquote with
+Use `**bold**` for a key phrase and `*italics*` for a takeaway within a paragraph.
+For a callout, start a blockquote with
 `> [!NOTE]` on its own line. The title and body use regular Markdown.
 
 ```md

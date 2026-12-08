@@ -49,7 +49,7 @@ AI experiences are fundamentally about solving the user's task with as little in
 
 Remember when watching ChatGPT do its thing was exciting and you were happy to help out? Yeah, those times are over.
 
-Which brings me to the part that's easy to underestimate: if users only check results, the review screen becomes the most important UI you have. Previews, comparisons, undo, and a clear signal of when to trust the machine and when not to. And every gate you keep has to be a real decision. A gate that only asks for a nod produces exactly the meat proxies we're trying to get rid of.
+Which brings me to the part that's easy to underestimate: if users only check results, the review screen becomes the most important UI you have. Previews, comparisons, undo, and a clear signal of when to trust the machine and when not to. *And every gate you keep has to be a real decision.* A gate that only asks for a nod produces exactly the meat proxies we're trying to get rid of.
 
 ## A thought experiment
 
@@ -59,7 +59,7 @@ So here's my thought experiment for you:
 
 Okay, to be fair: not every button is a failure. Some buttons execute work - generate, export, sync. Others express intent - this variant, this style, no, not like that. The first kind should disappear. The second kind is where your user's own taste lives. Keep it.
 
-Zero-touch UI should be the new goal for most AI-native products. How many buttons can you remove? How much of the intelligence can live in LLMs that get proper tools to help themselves?
+*Zero-touch UI should be the new goal for most AI-native products.* How many buttons can you remove? How much of the intelligence can live in LLMs that get proper tools to help themselves?
 
 ## This is not the end of design
 
@@ -76,6 +76,6 @@ That's why taste is here to stay - it just moves somewhere else. The material we
 - What makes a response valid - and what makes it good?
 - Who takes ownership of what in the relationship between software and user?
 
-None of these come with a style guide yet. They need taste - the same taste we used to spend on button placement.
+None of these come with a style guide yet. *They need taste - the same taste we used to spend on button placement.*
 
 It's a tough one to wrap your head around. But it changes a lot.
