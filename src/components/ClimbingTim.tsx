@@ -5,7 +5,7 @@ import { PixelTimHead } from './PixelTimHead'
 
 import { limbPath, type JointPair, type Point } from './pixelLimb'
 
-type SpritePose = ClimbingPose | 'land'
+type SpritePose = ClimbingPose | 'land' | 'guard'
 
 type Drawing = {
   body: Point
@@ -24,6 +24,7 @@ const poses: Record<SpritePose, Drawing> = {
   boost: { body: [-2,-2], frontArm: [[30,15],[35,4]], backArm: [[4,23],[0,17]], frontLeg: [[34,30],[31,39]], backLeg: [[10,39],[2,35]] },
   fall:  { body: [0,0], frontArm: [[36,21],[39,15]], backArm: [[4,18],[2,12]], frontLeg: [[32,37],[36,45]], backLeg: [[9,39],[3,35]] },
   land:  { body: [0,4], frontArm: [[34,29],[38,24]], backArm: [[6,30],[2,25]], frontLeg: [[33,40],[29,47]], backLeg: [[8,39],[10,47]] },
+  guard: { body: [-1,2], frontArm: [[34,28],[39,22]], backArm: [[7,24],[4,20]], frontLeg: [[30,41],[34,47]], backLeg: [[11,41],[7,47]] },
   hero:  { body: [0,0], frontArm: [[34,21],[32,12]], backArm: [[7,29],[15,31]], frontLeg: [[27,40],[30,47]], backLeg: [[15,40],[12,47]] },
 }
 

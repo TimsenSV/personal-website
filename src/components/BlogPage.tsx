@@ -4,6 +4,7 @@ import { blogDate, blogPosts, postQuery, type BlogPost } from '../content/blog'
 import { siteConfig } from '../content/site'
 import { useInputModality } from '../hooks/useInputModality'
 import { renderBlogMarkdown, type ReadingPoint } from '../lib/blogMarkdown'
+import { BlogShareButton } from './BlogShareButton'
 import { ExternalLink } from './ExternalLink'
 import { LegalNotice } from './LegalNotice'
 import { Window } from './Window'
@@ -88,20 +89,24 @@ function BlogArticle({ post }: { post: BlogPost }) {
   }, [active])
 
   return <main className="blog-reader" id="blog-content" tabIndex={-1}>
-    {points.length > 0 && <nav ref={outline} className="blog-outline" aria-label="On this page">
-      <p className="blog-outline-title">On this page</p>
-      <ReadingLinks points={points} active={active}/>
-    </nav>}
+    <aside ref={outline} className="blog-outline">
+      {points.length > 0 && <nav aria-label="On this page">
+        <p className="blog-outline-title">On this page</p>
+        <ReadingLinks points={points} active={active}/>
+      </nav>}
+      <BlogShareButton slug={post.slug}/>
+    </aside>
     <article className="blog-article">
       <header className="blog-article-header">
         <PostDate date={post.date}/>
         <h1>{post.title}</h1>
         {post.subtitle && <p className="blog-article-subtitle">{post.subtitle}</p>}
       </header>
-      {points.length > 0 && <details className="blog-mobile-outline">
+      {points.length > 0 ? <details className="blog-mobile-outline">
         <summary>On this page</summary>
         <ReadingLinks points={points} active={active}/>
-      </details>}
+        <BlogShareButton slug={post.slug}/>
+      </details> : <div className="blog-mobile-share"><BlogShareButton slug={post.slug}/></div>}
       <div className="blog-prose" dangerouslySetInnerHTML={{ __html: html }}/>
       <aside className="blog-feedback" aria-label="Feedback">
         <ExternalLink className="blog-feedback-link" href={siteConfig.profile.linkedinUrl}>

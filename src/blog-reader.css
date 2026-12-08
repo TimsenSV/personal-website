@@ -64,7 +64,51 @@
   .blog-reading-list a[aria-current='location'] { border-left-color: var(--blue); color: var(--ink); font-weight: 650; }
   .blog-reading-list a:hover { color: var(--ink); }
   .blog-reading-list a:focus-visible { outline-offset: -2px; }
-  .blog-mobile-outline { display: none; }
+  .blog-mobile-outline, .blog-mobile-share { display: none; }
+
+  .blog-share { margin-top: 16px; }
+  .blog-share-button {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0 34px 0 0;
+    background: transparent;
+    border-radius: 6px;
+  }
+  .blog-share-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 94px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+  .blog-share-tim { position: absolute; right: 0; bottom: 4px; width: 36px; height: 38px; pointer-events: none; }
+  .share-tim-guard { display: none; }
+  .blog-share-button:is(:hover, :focus-visible) .blog-share-label { border-color: var(--blue); }
+  .blog-share-button:is(:hover, :focus-visible) .share-tim-idle { display: none; }
+  .blog-share-button:is(:hover, :focus-visible) .share-tim-guard { display: inline; }
+  @media (prefers-reduced-motion: no-preference) {
+    .blog-share-button:is(:hover, :focus-visible) .blog-share-tim {
+      animation: blog-share-hop 240ms steps(3, end) both;
+    }
+    @keyframes blog-share-hop {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-6px, -5px); }
+      100% { transform: translate(-12px, 0); }
+    }
+  }
+  .blog-share-manual { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+  .blog-share-manual input { width: 100%; min-width: 0; padding: 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; }
 
   .blog-article { min-width: 0; }
   .blog-article-header h1 { font-size: clamp(42px, 6vw, 68px); margin: 12px 0 18px; text-wrap: balance; }
@@ -123,6 +167,8 @@
     .blog-reader { display: block; }
     .blog-outline { display: none; }
     .blog-mobile-outline { display: block; margin-top: 26px; border-block: 1px solid var(--line); }
+    .blog-mobile-share { display: block; }
+    .blog-mobile-outline .blog-share { margin: 0 0 8px; }
     .blog-mobile-outline summary { min-height: 44px; padding: 13px 0; cursor: pointer; }
     .blog-mobile-outline .blog-reading-list { margin: 0 0 12px; max-height: 40dvh; overflow-y: auto; }
     .blog-prose { margin-top: 30px; font-size: 16px; }
