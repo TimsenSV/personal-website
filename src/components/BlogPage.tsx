@@ -96,6 +96,7 @@ function BlogArticle({ post }: { post: BlogPost }) {
       <header className="blog-article-header">
         <PostDate date={post.date}/>
         <h1>{post.title}</h1>
+        {post.subtitle && <p className="blog-article-subtitle">{post.subtitle}</p>}
       </header>
       {points.length > 0 && <details className="blog-mobile-outline">
         <summary>On this page</summary>

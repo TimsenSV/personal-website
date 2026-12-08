@@ -2,6 +2,8 @@
 
 <!-- summary: Buttons are (probably) out. Taste is here to stay. -->
 
+<!-- subtitle: Why AI-native products should fight every click - and where design goes instead. -->
+
 Remember when I said this would be a low-stress, no-hype blog about product development?
 
 I lied.

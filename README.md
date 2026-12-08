@@ -30,7 +30,8 @@ Open http://127.0.0.1:5173.
 Add a blog post in `src/content/blog/` as `YYYY-MM-DD-your-slug.md`. Start with a
 numbered heading such as `# 02 - your title`, a blank line, and the article in
 Markdown. You can add `<!-- summary: Short teaser. -->` before the article for
-the archive and home card. Leave a blank line after the comment. `##` and `###`
+the archive and home card. Use `<!-- subtitle: Article subtitle. -->` for the
+line beneath the article title. Leave a blank line after each comment. `##` and `###`
 headings become reading links. The archive sorts by issue number, highest first.
 
 Use `**bold**` for a key phrase. For a callout, start a blockquote with

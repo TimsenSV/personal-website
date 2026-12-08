@@ -4,6 +4,7 @@ export type BlogPost = {
   date: string
   title: string
   summary?: string
+  subtitle?: string
   markdown: string
 }
 
@@ -25,9 +26,14 @@ export const blogPosts = Object.entries(sources).map(([path, source]): BlogPost 
   }
   issues.add(issue)
 
-  const teaser = /^<!-- summary: ([^\n]+) -->\n[ \t]*\n/.exec(body)
-  const markdown = teaser ? body.slice(teaser[0].length) : body
-  return { issue, date: filename[1], slug: filename[2], title, summary: teaser?.[1], markdown }
+  const metadata: Record<string, string> = {}
+  const headerField = /^<!-- (summary|subtitle): ([^\n]+) -->\n[ \t]*\n/
+  let markdown = body
+  for (let field = headerField.exec(markdown); field; field = headerField.exec(markdown)) {
+    metadata[field[1]] = field[2]
+    markdown = markdown.slice(field[0].length)
+  }
+  return { issue, date: filename[1], slug: filename[2], title, ...metadata, markdown }
 }).sort((a, b) => b.issue - a.issue)
 
 export const blogHref = './blog/'
