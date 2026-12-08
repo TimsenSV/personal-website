@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="award-title award-description">
+  <title id="award-title">Employee of the Month</title>
+  <desc id="award-description">A workplace award for Ron’s computer mouse, posing in a jacket and tie. The citation reads “1,248 approvals. 0 decisions.” The certificate itself is rubber-stamped APPROVED.</desc>
+  <defs>
+    <clipPath id="portrait"><rect x="7" y="7" width="185" height="188"/></clipPath>
+    <radialGradient id="backdrop" cx=".35" cy=".35" r=".9">
+      <stop stop-color="#dce8df"/><stop offset="1" stop-color="#829e9d"/>
+    </radialGradient>
+    <pattern id="halftone" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".8" fill="#466a6e" opacity=".27"/>
+    </pattern>
+    <pattern id="fabric" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="m-2 2 4-4m-2 10 8-8m-2 10 4-4" stroke="#f1dfbd" stroke-width=".8" opacity=".36"/>
+    </pattern>
+    <path id="jacket" d="M22 200q3-24 13-38 12-10 43-21l22-6 28 6q28 10 39 22 11 15 15 37z"/>
+  </defs>
+  <rect x="1" y="1" width="638" height="358" rx="14" fill="#faf8f2" stroke="#e6dfd1"/>
+  <!-- A very official border for a very ordinary mouse. -->
+  <g fill="none" stroke="#ab9567">
+    <rect x="14" y="14" width="612" height="332" rx="2" stroke-width="1.5"/>
+    <path d="M33 21h574q0 12 12 12v294q-12 0-12 12H33q0-12-12-12V33q12 0 12-12Z" stroke-width=".9"/>
+  </g>
+  <g fill="#ab8951">
+    <path d="m65 46 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm510 0 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path d="M88 79h209v1H88zm255 0h209v1H343zM320 75l6 4-6 4-6-4z"/>
+  </g>
+  <text x="320" y="65" text-anchor="middle" fill="#302b24" font-family="Georgia, serif" font-size="42" font-weight="700" letter-spacing="-1">Employee of the Month</text>
+
+  <!-- Studio portrait. The scuffed left button and the cord identify the sitter. -->
+  <g transform="translate(52 111) rotate(-3 100 102)">
+    <rect x="3" y="4" width="199" height="205" rx="2" fill="#d9d2c4"/>
+    <rect x="0" y="0" width="199" height="205" rx="2" fill="#fffdf8" stroke="#c4bcae"/>
+    <g clip-path="url(#portrait)">
+      <path fill="url(#backdrop)" d="M7 7h185v188H7z"/>
+      <path fill="url(#halftone)" d="M7 7h185v188H7z"/>
+      <path d="M7 156q17-72 66-123l29-26H70Q23 50 7 87Z" fill="#f3f5e8" opacity=".22"/>
+      <path d="M108 38c2-15 29-8 26-21-3-12-30 4-42-13" fill="none" stroke="#554f43" stroke-width="4" stroke-linecap="round"/>
+      <use href="#jacket" fill="#825c45" stroke="#584534" stroke-width="1.8"/>
+      <use href="#jacket" fill="url(#fabric)"/>
+      <path d="m75 141 26-8 26 9-22 60z" fill="#fcf5e0" stroke="#746450" stroke-width="1.2"/>
+      <path d="m95 156 8-6 9 6-7 10 7 28-8 8-9-13 6-23z" fill="#3159b8" stroke="#304774" stroke-width="1.2"/>
+      <path d="m74 141 15-6 14 15-12 10zm29 9 12-15 14 7-14 18z" fill="#fff9e6" stroke="#ab9a80" stroke-linejoin="round"/>
+      <path d="m73 141-13 12 9 7-9 5 40 37zm57 0 14 12-10 8 8 5-35 36z" fill="#977055" stroke="#624b38" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="m138 180 19-4" fill="none" stroke="#5d4839" stroke-width="2"/>
+      <g transform="rotate(8 101 86)" stroke-linejoin="round">
+        <path d="M99 30q31-2 38 27 9 32 6 56-3 28-36 32-37 3-44-24-5-21 0-53 4-35 36-38Z" fill="#b5ac99" stroke="#4b483d" stroke-width="2.4"/>
+        <path d="M96 29q29-2 38 25 6 18 7 41 2 37-30 42-38 7-46-20-4-17 1-51 3-34 30-37Z" fill="#ede5d0" stroke="#514d40" stroke-width="1.6"/>
+        <path d="M101 30q-5 17-5 47m-30 3q34-4 72-2" fill="none" stroke="#696452" stroke-width="1.7"/>
+        <path d="M72 62q0-15 9-21m-5 24q-1-11 5-19m-1 18 5-16" fill="none" stroke="#fffdf0" stroke-width="2.3" stroke-linecap="round"/>
+        <rect x="93" y="44" width="10" height="27" rx="5" fill="#54564c" stroke="#49493e" stroke-width="1.5"/>
+        <path d="M95 50h6m-7 4h7m-7 4h7m-7 4h6" fill="none" stroke="#a9ab96" stroke-width="1.4"/>
+        <path d="M70 101q-2 16 6 23" fill="none" stroke="#fffbeb" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="427" y="128" fill="#706757" font-family="Georgia, serif" font-style="italic" font-size="21">Presented to</text>
+    <text x="427" y="171" fill="#28251f" font-family="Georgia, serif" font-size="40" font-weight="700">Ron’s mouse</text>
+    <path d="M338 187h178" stroke="#c7b995"/>
+    <g font-family="DM Sans, system-ui, sans-serif" font-size="28">
+      <text x="427" y="227" fill="#433f36">1,248 approvals.</text>
+      <text x="427" y="263" fill="#8d3d1c" font-weight="650">0 decisions.</text>
+    </g>
+    <g transform="translate(471 301) rotate(-8)" fill="#8e4328">
+      <rect x="-73" y="-16" width="146" height="32" rx="3" fill="none" stroke="#a45537" stroke-width="2.4"/>
+      <rect x="-69" y="-12" width="138" height="24" rx="1" fill="none" stroke="#a45537" stroke-width=".7"/>
+      <text y="6.3" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="2">APPROVED</text>
+    </g>
+  </g>
+</svg>

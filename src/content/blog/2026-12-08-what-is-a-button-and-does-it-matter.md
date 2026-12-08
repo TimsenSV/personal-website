@@ -38,6 +38,8 @@ Take backlane, which we're building at shopvibes. If you're in eCom and sell on 
 
 AI experiences are fundamentally about solving the user's task with as little intervention as possible, so that at some point they can run autonomously. I think we need to hit that threshold fast, because meat proxy fatigue is setting in. (Meat proxy: a human who's only there to accept the AI's changes and approve its access requests. Try getting that picture out of your head.)
 
+![Employee of the Month goes to Ron’s computer mouse, pictured in a suit and tie. “1,248 approvals. 0 decisions.” Even the award is stamped APPROVED.](../images/blog/rons-employee-of-the-month.svg)
+
 Remember when watching ChatGPT do its thing was exciting and you were happy to help out? Yeah, those times are over.
 
 Which brings me to the part that's easy to underestimate: if users only check results, the review screen becomes the most important UI you have. Previews, comparisons, undo, and a clear signal of when to trust the machine and when not to. And every gate you keep has to be a real decision. A gate that only asks for a nod produces exactly the meat proxies we're trying to get rid of.
@@ -49,8 +51,6 @@ So here's my thought experiment for you:
 Every time a user has to press a button, your product failed.
 
 Okay, to be fair: not every button is a failure. Some buttons execute work - generate, export, sync. Others express intent - this variant, this style, no, not like that. The first kind should disappear. The second kind is where your user's own taste lives. Keep it.
-
-![Generate, Resize, Rename and Export are crossed out. Of two images of the same oak chair, the sunlit kitchen scene is circled in blue. “This one. Feels like us.”](../images/blog/which-button-would-you-keep.svg)
 
 Zero-touch UI should be the new goal for most AI-native products. How many buttons can you remove? How much of the intelligence can live in LLMs that get proper tools to help themselves?
 
