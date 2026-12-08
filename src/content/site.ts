@@ -54,6 +54,12 @@ export type PortfolioConfig = {
   }
 }
 
+export const blogAuthor = {
+  name: 'Tim Hoffmann',
+  bio: 'I started out in UX. These days I build AI products for e-commerce at shopvibes and showcase.',
+  portrait: { src: 'images/photos/02-profile.webp', width: 640, height: 640, alt: 'Black-and-white side portrait of Tim wearing glasses' },
+}
+
 // All personal content lives here. null means deliberately not yet supplied.
 // Place your own images in public/images and use relative paths: 'images/portrait.jpg'.
 // Book-cover graphics are illustrative. Product galleries contain real website and app captures.
@@ -71,7 +77,7 @@ export const siteConfig: PortfolioConfig = {
     photos: [
       { src: 'images/photos/08-outdoor-portrait.webp', width: 640, height: 640, alt: 'Tim wearing glasses and a backpack outdoors' },
       { src: 'images/photos/01-portrait.webp', preview: { src: 'images/photos/01-portrait-small.webp', width: 640 }, width: 1600, height: 1600, alt: 'Tim smiling in front of a blue and turquoise wall' },
-      { src: 'images/photos/02-profile.webp', width: 640, height: 640, alt: 'Black-and-white side portrait of Tim wearing glasses' },
+      blogAuthor.portrait,
       { src: 'images/photos/03-climbing-wall.webp', preview: { src: 'images/photos/03-climbing-wall-small.webp', width: 480 }, width: 1200, height: 1600, alt: 'Tim climbing an indoor wall with colourful holds', position: '50% 40%' },
       { src: 'images/photos/04-climbing.webp', preview: { src: 'images/photos/04-climbing-small.webp', width: 480 }, width: 1200, height: 1600, alt: 'Tim hanging in his climbing harness, seen from below', position: '50% 55%' },
       { src: 'images/photos/05-evening.webp', preview: { src: 'images/photos/05-evening-small.webp', width: 480 }, width: 1200, height: 1600, alt: 'Tim laughing at an outdoor table under warm lights', position: '50% 30%' },

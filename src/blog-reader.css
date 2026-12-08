@@ -157,20 +157,36 @@
   .blog-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
   .blog-prose :is(th, td) { padding: 7px 12px; border: 1px solid var(--line); }
 
-  .blog-feedback { margin-top: 62px; }
-  .blog-feedback .blog-feedback-link {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 15px 18px;
-    border: 1px solid light-dark(#eee8dc, #413a2c);
-    border-radius: 10px;
-    background: light-dark(#fdfaf4, #26231c);
-    font-size: 14px;
+  .blog-author {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-areas: "portrait byline" "portrait bio" "portrait contact";
+    column-gap: 24px;
+    align-items: start;
+    margin-top: clamp(42px, 7vw, 62px);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .blog-author-photo {
+    grid-area: portrait;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  .blog-author-byline { grid-area: byline; }
+  .blog-author-byline p { color: var(--muted); font: 12px/1.5 var(--mono); }
+  .blog-author-byline h2 { margin-top: 3px; font-size: 23px; font-weight: 650; line-height: 1.15; letter-spacing: -.04em; }
+  .blog-author-bio { grid-area: bio; margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .blog-author-link {
+    grid-area: contact;
+    justify-self: start;
+    margin-top: 4px;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 13px;
     font-weight: 600;
   }
-  .blog-feedback-link small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
-  .blog-feedback-link svg { color: var(--muted); }
+  .blog-author-linkedin { padding: 3px; border-radius: 3px; background: var(--ink); color: var(--surface); }
   .blog-footer { margin-top: auto; padding-bottom: 22px; }
 
   @media (max-width: 720px) {
@@ -187,6 +203,14 @@
   }
 
   @media (max-width: 460px) {
+    .blog-author {
+      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-areas: "portrait byline" "bio bio" "contact contact";
+      column-gap: 14px;
+      padding-top: 20px;
+    }
+    .blog-author-byline { align-self: center; }
+    .blog-author-bio { margin-top: 14px; }
     .blog-list-entry { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
     .blog-list-entry .blog-date { grid-row: 2; }
     .blog-entry-arrow { grid-column: 2; grid-row: 1; }

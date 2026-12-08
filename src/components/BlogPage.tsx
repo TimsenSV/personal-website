@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Linkedin } from 'lucide-react'
 import { blogDate, blogPosts, postQuery, type BlogPost } from '../content/blog'
-import { siteConfig } from '../content/site'
+import { blogAuthor, siteConfig } from '../content/site'
 import { useInputModality } from '../hooks/useInputModality'
 import { renderBlogMarkdown, type ReadingPoint } from '../lib/blogMarkdown'
 import { BlogShareButton } from './BlogShareButton'
@@ -108,11 +108,19 @@ function BlogArticle({ post }: { post: BlogPost }) {
         <BlogShareButton slug={post.slug}/>
       </details> : <div className="blog-mobile-share"><BlogShareButton slug={post.slug}/></div>}
       <div className="blog-prose" dangerouslySetInnerHTML={{ __html: html }}/>
-      <aside className="blog-feedback" aria-label="Feedback">
-        <ExternalLink className="blog-feedback-link" href={siteConfig.profile.linkedinUrl}>
-          <span>You can disagree with me here.<small>LinkedIn</small></span>
+      <footer className="blog-author" aria-labelledby="blog-author-name">
+        <img className="blog-author-photo" src={`../${blogAuthor.portrait.src}`} alt={blogAuthor.portrait.alt}
+          width={blogAuthor.portrait.width} height={blogAuthor.portrait.height} loading="lazy" decoding="async"/>
+        <div className="blog-author-byline">
+          <p>Written by</p>
+          <h2 id="blog-author-name">{blogAuthor.name}</h2>
+        </div>
+        <p className="blog-author-bio">{blogAuthor.bio}</p>
+        <ExternalLink className="blog-author-link" href={siteConfig.profile.linkedinUrl}>
+          <Linkedin className="blog-author-linkedin" size={20} fill="currentColor" strokeWidth={0} aria-hidden="true"/>
+          <span>You can disagree with me on LinkedIn.</span>
         </ExternalLink>
-      </aside>
+      </footer>
     </article>
   </main>
 }
