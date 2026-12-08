@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from '../App'
 import { Dock } from '../components/Dock'
+import { blogPosts } from '../content/blog'
 import { siteConfig } from '../content/site'
 
 describe('canvas interactions', () => {
@@ -29,7 +30,7 @@ describe('canvas interactions', () => {
     expect(within(dock).getByRole('link', { name: /Spotify/ })).toHaveAttribute('target', '_blank')
     expect(within(dock).getByRole('button', { name: 'Work' })).toBeVisible()
     expect(within(dock).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', './blog/')
-    expect(screen.getByRole('link', { name: 'Read more' })).toHaveAttribute('href', './blog/?post=youre-too-late')
+    expect(screen.getByRole('link', { name: 'Read more' })).toHaveAttribute('href', `./blog/?post=${blogPosts[0].slug}`)
     expect(within(dock).queryByRole('button', { name: 'Impressum & Privacy' })).not.toBeInTheDocument()
     expect(within(dock).getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://www.linkedin.com/in/timsenhoffmann/')
     expect(within(dock).queryByRole('link', { name: /Email/ })).not.toBeInTheDocument()
