@@ -1,9 +1,32 @@
-export interface CvEntry {
+export interface CvHighlight {
+  /** Optional product or theme the line belongs to, shown in bold. */
+  label?: string
+  text: string
+}
+
+export interface CvRole {
   title: string
   organization: string
   period: string
   location?: string
+  summary?: string
+  highlights: CvHighlight[]
+}
+
+export interface CvEntry {
+  title: string
+  organization: string
+  period: string
   description?: string
+}
+
+export interface CvDownload {
+  /** Visible button text. */
+  label: string
+  /** BCP 47 language of the document. */
+  language: string
+  src: string
+  filename: string
 }
 
 export interface CvConfig {
@@ -11,84 +34,116 @@ export interface CvConfig {
   headline: string
   location: string
   summary: string
-  download: { src: string; filename: string } | null
-  source: { url: string; checkedAt: string }
-  experience: CvEntry[]
+  /** Downloadable PDFs, generated from this content with `npm run cv:pdf`. The first one is the primary button. */
+  downloads: CvDownload[]
+  /** Contact address, printed in the PDFs only. */
+  email: string
+  linkedin: string
+  updatedAt: string
+  experience: CvRole[]
+  /** Student-era roles, shown compactly below the main experience. */
+  earlier: CvRole[]
   education: CvEntry[]
-  certifications: CvEntry[]
   projects: CvEntry[]
-  volunteering: CvEntry[]
-  awards: CvEntry[]
-  skills: string[]
+  certifications: CvEntry[]
+  skills: { group: string; items: string[] }[]
   languages: { name: string; level: string }[]
 }
 
-/** Manually transcribed from Tim's LinkedIn profile on 2026-11-17.
- * Descriptions are concise English paraphrases. Dates and titles retain the
- * profile's information, including overlapping roles. No runtime scraping.
+/** CV content for another language: the same structure, but the downloads live with the English config. */
+export type CvContent = Omit<CvConfig, 'downloads'>
+
+/** Curated CV in a recruiter-brief layout. Figures that are still open stay out of the text rather than being estimated.
+ * The German PDF version lives in cv.de.ts; keep both in sync.
  */
 export const cvConfig: CvConfig = {
   name: 'Tim Hoffmann',
-  download: { src: 'documents/Tim-Hoffmann-CV.pdf', filename: 'Tim-Hoffmann-CV.pdf' },
-  headline: 'Chief Product Officer · showcase & shopvibes',
+  downloads: [
+    { label: 'CV (EN)', language: 'en', src: 'documents/Tim-Hoffmann-CV.pdf', filename: 'Tim-Hoffmann-CV.pdf' },
+    { label: 'Lebenslauf (DE)', language: 'de', src: 'documents/Tim-Hoffmann-Lebenslauf.pdf', filename: 'Tim-Hoffmann-Lebenslauf.pdf' },
+  ],
+  email: 'tim.hoffmann96@gmx.de',
+  headline: 'Co-Founder & CPO @ shopvibes | Making AI useful, one feature at a time',
   location: 'Munich, Germany',
-  summary: 'I bring together product development, design and an entrepreneurial mindset. My path has taken me from UX and business development through my own machine-learning startup to AI products for e-commerce.',
-  source: { url: 'https://www.linkedin.com/in/timsenhoffmann/', checkedAt: '2026-11-17' },
+  summary: 'Co-founder and Chief Product Officer building AI-native B2B products. At shopvibes I lead a family of three AI products: shopvibes, showcase and backlane. I set product strategy and lead the team, while building and shipping hands-on. Before that, I stepped in as interim CEO, CPO and CTO for software spin-offs at REHAU New Ventures and co-founded a machine-learning spin-off project at Fraunhofer. Industries so far: retail and e-commerce, industrial manufacturing and corporate venture building.',
+  linkedin: 'https://www.linkedin.com/in/timsenhoffmann/',
+  updatedAt: '2026-12-09',
   experience: [
-    { title: 'Co-Founder & CPO', organization: 'get showcase', period: 'Mar 2026 – Present', location: 'Munich · Hybrid', description: 'AI-powered product photography for e-commerce, particularly home & living.' },
-    { title: 'Chief Product Officer', organization: 'shopvibes', period: 'Mar 2023 – Present', location: 'Greater Munich area', description: 'Product development and strategy for an AI-powered SaaS platform for managing, validating and exchanging product data.' },
-    { title: 'Venture Architect – Product & Engineering', organization: 'New Ventures', period: 'Apr 2022 – Apr 2023', location: 'Munich' },
-    { title: 'Co-Founder & Product Lead @ lunary.ai', organization: 'Fraunhofer IGCV', period: 'Sep 2020 – Mar 2022', location: 'Augsburg', description: 'Built a machine-learning startup through the EXIST Research Transfer programme. Led the development team, user- and data-informed product design, backlog and roadmap. Also worked on business models, investor and customer conversations, sales materials and pitch decks.' },
-    { title: 'Master’s thesis · Roadmap Development for B2B SaaS Startups', organization: 'Fraunhofer IGCV', period: 'Apr 2020 – Sep 2020', location: 'Augsburg', description: 'Developed Mona, an approach to organising agile work, adding a holistic planning component to Scrum.' },
-    { title: 'Working student · Online Process Monitoring', organization: 'Fraunhofer IGCV', period: 'Mar 2019 – Sep 2020', location: 'Augsburg', description: 'Design and business development in the OPM team, working across engineering and computer science.' },
-    { title: 'Bachelor’s thesis · Human-Machine Interface Design for Carbon Fibre Production', organization: 'Fraunhofer IGCV', period: 'Oct 2018 – Mar 2019', location: 'Augsburg', description: 'UX/UI design, usability engineering, rapid prototyping and brand development for carbon fibre production.' },
-    { title: 'Student Consultant', organization: 'ponte consult e.V.', period: 'Jun 2016 – Mar 2019', location: 'Ulm', description: 'Student consulting, mainly on IT projects with German companies.' },
-    { title: 'Managing Director Marketing', organization: 'ponte consult e.V.', period: 'Aug 2017 – Mar 2018', location: 'Ulm' },
-    { title: 'Competitive Intelligence Intern', organization: 'HENSOLDT', period: 'Sep 2017 – Mar 2018', location: 'Ulm', description: 'Market analysis, support on M&A topics and opportunity reports for positioning products in international markets.' },
-    { title: 'Freelancer', organization: 'stachederundsander', period: 'Jun 2016 – Jul 2017', location: 'Ulm', description: 'Web design, creative concepts for startups, value proposition workshops and technology research.' },
-    { title: 'Team Leader & Co-Organizer', organization: 'Polar Bear Pitching', period: 'Jan 2017 – May 2017', location: 'Finland', description: 'Organised the semi-finals and supported the main event, including volunteer management, marketing and videography. Responsible for more than 44 volunteers.' },
-    { title: 'Project Manager', organization: 'Demola', period: 'Sep 2016 – Jan 2017', location: 'Finland', description: 'Team leadership, UX/UI, concepts and research for a finance app with OP Palvelut Oy. The Pivo 2.0 concept won best Demola project and was licensed by the project partner for partial implementation.' },
-    { title: 'Marketing intern', organization: 'stachederundsander', period: 'Mar 2015 – Oct 2015', location: 'Ulm', description: 'Managed client projects in social media, web design and business concepts.' },
+    {
+      title: 'Co-Founder & Chief Product Officer', organization: 'shopvibes', period: '03/2023 - present', location: 'Munich',
+      summary: 'B2B SaaS company with an AI product family for brands, retailers and marketplaces: shopvibes, showcase and backlane. 80+ customers, including Forte, Kettler, Zafferano and Hanse Home Collection.',
+      highlights: [
+        { text: 'Product leadership across the family: set vision, goals and strategy, own discovery and roadmap; lead a cross-functional team across product, design and engineering.' },
+        { label: 'shopvibes', text: 'Shipped LLM pipelines that structure, enrich, translate and validate product data (PIM) for 110+ connected retailers and marketplaces: 500,000+ SKUs connected, 50,000+ AI product descriptions generated. Customer Möbel-Style cut listing cycles by 85% and entered 6 new countries in 12 months.' },
+        { label: 'showcase', text: 'Took a generative AI studio for product images and videos from idea to launch in 2 weeks, with paying customers on launch day. Users now generate several thousand images and videos per week, without a photoshoot.' },
+        { label: 'backlane', text: 'Launched a Model Context Protocol (MCP) server and AI agent that connects seller accounts on OTTO, Kaufland and Mirakl marketplaces such as home24 to Claude, ChatGPT and Cursor. Listed in the Claude connector directory; a NASDAQ-listed company signed up in the first week.' },
+        { text: 'Lead by doing: build prototypes and ship features to production myself with AI coding agents (Claude Code, Codex, Cursor).' },
+      ],
+    },
+    {
+      title: 'Venture Architect, Product & Engineering', organization: 'REHAU New Ventures', period: '04/2022 - 04/2023', location: 'Munich',
+      summary: 'Startup and venture-building unit of REHAU.',
+      highlights: [
+        { text: 'Guided 5 internal software spin-offs for construction and the trades as product sparring partner, stepping in as interim CEO, CPO or CTO while their teams were hired.' },
+        { text: 'Coached venture teams and contributed to venture reporting for REHAU management.' },
+      ],
+    },
+    {
+      title: 'Co-Founder & Product Lead', organization: 'lunary.ai', period: '09/2020 - 03/2022', location: 'Augsburg',
+      summary: 'Machine-learning spin-off project at Fraunhofer IGCV, funded by EXIST Research Transfer: an all-in-one data preparation platform for industrial model training, mainly for inline quality monitoring.',
+      highlights: [
+        { text: 'Built a product that closed the loop from capturing images and labelling defects and golden samples to data sets ready for model training.' },
+        { text: 'Built and led a team of up to 9; owned backlog, roadmap and user- and data-informed product design.' },
+        { text: 'Drove business model, sales materials, investor and customer conversations; part of the Fraunhofer AHEAD programme and the XPRENEURS accelerator at UnternehmerTUM (Technical University of Munich).' },
+        { text: 'Before founding (2018 - 2020): UX/UI and human-machine interface design for carbon-fibre production; design and business development in the process-monitoring team.' },
+      ],
+    },
+  ],
+  earlier: [
+    {
+      title: 'Student Consultant & Managing Director Marketing', organization: 'ponte consult e.V.', period: '06/2016 - 03/2019', location: 'Ulm',
+      highlights: [
+        { text: 'IT consulting projects for German companies, including software testing, data migration and business process analysis for a financial institution.' },
+        { text: 'Led marketing for the student consultancy as managing director (2017 - 2018).' },
+      ],
+    },
+    {
+      title: 'Competitive Intelligence Intern', organization: 'HENSOLDT', period: '09/2017 - 03/2018', location: 'Ulm',
+      highlights: [
+        { text: 'Market analysis, M&A support and opportunity reports for positioning products in international markets.' },
+      ],
+    },
   ],
   education: [
-    { title: 'Leadership Talent Academy', organization: 'UnternehmerTUM', period: 'Oct 2021 – Mar 2022', description: 'Part of the first Academy for Innovators cohort. Scholarship from the Karl Schlecht Foundation.' },
-    { title: 'Master Business Development', organization: 'Hochschule Aalen', period: '2019 – 2020', description: 'Business development, startup management and product management.' },
-    { title: 'Bachelor of Arts · Information Management and Corporate Communication', organization: 'Hochschule Neu-Ulm', period: '2015 – 2019', description: 'Combining marketing, business, IT and design. Member of ponte consult e.V.' },
-    { title: 'Bachelor of Business Administration · Business Information Technology', organization: 'Oulu University of Applied Sciences', period: '2015 – 2019', description: 'Double-degree programme alongside studies in Neu-Ulm. Presented a personal short film during an international exchange week.' },
-  ],
-  certifications: [
-    { title: 'IBM AI Product Manager', organization: 'IBM', period: 'Feb 2025' },
-    { title: 'Career Essentials in Generative AI by Microsoft and LinkedIn', organization: 'Microsoft', period: 'Aug 2023' },
-    { title: 'Product-led Certification', organization: 'Mind the Product', period: 'Apr 2023' },
-    { title: 'Leadership and Personality', organization: 'Institut für Philosophie und Leadership', period: 'Mar 2022' },
-    { title: 'Information Visualization: Getting Dashboards Right', organization: 'Interaction Design Foundation', period: 'Jan 2019' },
-    { title: 'Conducting Usability Testing', organization: 'Interaction Design Foundation', period: 'Jan 2019' },
-    { title: 'Web Design for Usability', organization: 'Interaction Design Foundation', period: 'Jun 2018' },
-    { title: "Design Thinking: The Beginner’s Guide", organization: 'Interaction Design Foundation', period: 'Apr 2018' },
-    { title: "User Experience: The Beginner’s Guide", organization: 'Interaction Design Foundation', period: 'Apr 2018' },
-    { title: 'Certificate of Membership', organization: 'Interaction Design Foundation', period: 'Apr 2018' },
+    { title: 'Leadership Talent Academy', organization: 'UnternehmerTUM', period: '2022', description: 'Scholarship from the Karl Schlecht Foundation.' },
+    { title: 'Master’s in Business Development', organization: 'Hochschule Aalen', period: '2020', description: 'Thesis with Fraunhofer IGCV: roadmap development for B2B SaaS startups.' },
+    { title: 'B.A. Information Management & Corporate Communication · BBA Business Information Technology', organization: 'Hochschule Neu-Ulm and Oulu University of Applied Sciences', period: '2019', description: 'Double degree.' },
   ],
   projects: [
-    { title: 'EXIST Research Transfer', organization: 'Fraunhofer IGCV', period: 'Sep 2020 – Mar 2022', description: 'Bringing a machine-learning startup idea to market.' },
-    { title: 'Fraunhofer AHEAD Program', organization: 'Fraunhofer Venture / Fraunhofer IGCV', period: 'Aug 2019 – Aug 2020', description: 'Joined the startup and technology transfer programme with colleagues from the OPM team.' },
-    { title: 'Consulting · IT migration project support', organization: 'ponte consult e.V.', period: 'Jul 2017 – Sep 2017', description: 'Consulting for a financial institution: software testing, error analysis, data migration, business process analysis and work instructions.' },
-    { title: 'Avanto Accelerator Programme', organization: 'BricKIT', period: 'Mar 2017 – Jun 2017', description: 'Developed the BricKIT startup idea in the accelerator, followed by two months in Palo Alto to exchange ideas, build connections and continue working on it.' },
-    { title: 'Life Account / Pivo 2.0', organization: 'Demola · OP Palvelut Oy', period: 'Sep 2016 – Jan 2017', description: 'Mobile finance app concept, awarded best Demola project and licensed by the project partner for partial implementation.' },
-    { title: 'Brandathon Oulu 2016', organization: '9solutions', period: 'Nov 2016', description: 'Won the two-day competition with audience research and a brand promise for a new personal safety product.' },
+    { title: 'Co-founder & organiser', organization: 'InnoWeekend', period: '2018 - 2020', description: 'Annual three-day startup event for students, mentors and local companies.' },
+    { title: 'Team leader & co-organiser', organization: 'Polar Bear Pitching, Finland', period: '2017', description: 'Semi-finals of the pitching competition, responsible for more than 44 volunteers.' },
+    { title: 'First prize with BricKIT', organization: 'Startup Weekend Oulu', period: '2017', description: 'Turning photos into 3D models and building instructions. The prize was a startup trip to Silicon Valley; after the Avanto accelerator programme, the team spent two months in Palo Alto.' },
+    { title: 'Project lead, Pivo 2.0', organization: 'Demola with OP Financial Group, Finland', period: '2016 - 2017', description: 'Finance app concept; best Demola project, licensed by OP for partial implementation.' },
   ],
-  volunteering: [
-    { title: 'Co-Founder & Organizer', organization: 'InnoWeekend', period: 'Mar 2018 – Present', description: 'Annual three-day event bringing together students, mentors and local companies to learn startup methods and develop business ideas.' },
-    { title: 'Marketing Volunteer · Filmmaking & Social Media', organization: 'Polar Bear Pitching', period: 'Nov 2016 – Feb 2017', description: 'Video and social media content, marketing concepts and startup outreach at Slush 2016 and other events.' },
+  certifications: [
+    { title: 'IBM AI Product Manager', organization: 'IBM', period: '2025' },
+    { title: 'Career Essentials in Generative AI by Microsoft and LinkedIn', organization: 'Microsoft', period: '2023' },
+    { title: 'Product-led Certification', organization: 'Mind the Product', period: '2023' },
+    { title: 'Information Visualization: Getting Dashboards Right', organization: 'Interaction Design Foundation', period: '2019' },
+    { title: 'Conducting Usability Testing', organization: 'Interaction Design Foundation', period: '2019' },
+    { title: 'Web Design for Usability', organization: 'Interaction Design Foundation', period: '2018' },
+    { title: 'Design Thinking: The Beginner’s Guide', organization: 'Interaction Design Foundation', period: '2018' },
+    { title: 'User Experience: The Beginner’s Guide', organization: 'Interaction Design Foundation', period: '2018' },
   ],
-  awards: [
-    { title: 'Startup Weekend Oulu · Winner', organization: 'BricKIT', period: 'Feb 2017', description: 'Won the final pitch with an idea to turn images into 3D models and building instructions for construction brick sets.' },
-    // LinkedIn's sections disagree on the month (Jan / Nov); use their common year.
-    { title: 'Brandathon Oulu · Winner', organization: '9solutions', period: '2016', description: 'Awarded for audience analysis and developing a brand promise.' },
+  skills: [
+    { group: 'AI & automation', items: ['Generative AI', 'Large Language Models (LLMs)', 'AI agents', 'Model Context Protocol (MCP)', 'Workflow automation', 'Image generation', 'Machine learning'] },
+    { group: 'Product', items: ['Product strategy', 'Roadmap', 'Product discovery', 'User research', 'Rapid prototyping', 'UX/UI design', 'Data-informed decisions'] },
+    { group: 'Leadership', items: ['Product leadership', 'Cross-functional teams', 'Interim C-level roles', 'Venture building', 'Co-founding'] },
+    { group: 'Domain', items: ['B2B SaaS', 'E-commerce & marketplaces', 'Industrial manufacturing', 'Corporate venture building', 'Product information management (PIM)'] },
+    { group: 'Tools', items: ['Claude Code', 'Codex', 'Cursor', 'OpenRouter', 'fal.ai', 'GitHub', 'Linear', 'Figma', 'HubSpot', 'Retool'] },
   ],
-  skills: ['Product Management', 'Design', 'Filmmaking', 'Adobe Creative Suite', 'Teamwork', 'Public Presentations', 'Creative Conception', 'Social Media', 'Entrepreneurship', 'Marketing', 'Service Design', 'Team Leadership', 'Leadership', 'Artificial Intelligence (AI)', 'Computer Ethics', 'Generative AI'],
   languages: [
-    { name: 'German', level: 'Native / bilingual proficiency' },
-    { name: 'English', level: 'Professional working proficiency' },
-    { name: 'French', level: 'Elementary proficiency' },
+    { name: 'German', level: 'Native' },
+    { name: 'English', level: 'Full professional proficiency' },
   ],
 }

@@ -110,8 +110,8 @@
   & .window::backdrop, & .photo-lightbox::backdrop { background: #07090eb8; }
   & :is(.window-bar, .project-navigation) { background: #191c23; border-color: var(--line); }
   & :is(.icon-button:hover, .project-back:hover, .project-choice:hover, .cv-collection > summary:hover, .legal-sections button:hover) { background: var(--hover); color: var(--ink); }
-  & :is(.project-choice[aria-pressed='true'], .screenshot-main, .button.secondary, .cv-collection > summary, .cv-skills li, .privacy-preference, .spotify-permission, .tag-row span, .honest-empty, .loading-copy, .running-detail > figure, .project-screenshots-empty) { background: var(--raised); border-color: var(--line); }
-  & :is(.portfolio-role, .portfolio-summary, .detail-intro > p:not(.project-role), .screenshot-strip figcaption, .screenshot-controls > p, .project-choice, .project-back, .screenshot-unavailable, .cv-label, .cv-location, .cv-summary, .cv-description, .cv-entry-meta, .cv-entry-meta small, .cv-languages dd, .cv-source, .cv-count, .cv-skills li, .privacy-copy, .legal-imprint address, .legal-text-button, .spotify-permission p) { color: var(--muted); }
+  & :is(.project-choice[aria-pressed='true'], .screenshot-main, .button.secondary, .cv-collection > summary, .privacy-preference, .spotify-permission, .tag-row span, .honest-empty, .loading-copy, .running-detail > figure, .project-screenshots-empty) { background: var(--raised); border-color: var(--line); }
+  & :is(.portfolio-role, .portfolio-summary, .detail-intro > p:not(.project-role), .screenshot-strip figcaption, .screenshot-controls > p, .project-choice, .project-back, .screenshot-unavailable, .cv-label, .cv-location, .cv-summary, .cv-description, .cv-languages dd, .cv-source, .cv-count, .cv-skills li, .privacy-copy, .legal-imprint address, .legal-text-button, .spotify-permission p) { color: var(--muted); }
   & :is(.project-choice[aria-pressed='true'], .button.secondary) { color: var(--ink); }
   & :is(.portfolio-actions > button, .legal-sections button[aria-pressed='true']) { color: var(--blue); background: var(--tint); }
   & :is(.legal-email, .cv-organization, .privacy-copy .external-link) { color: var(--blue); }
